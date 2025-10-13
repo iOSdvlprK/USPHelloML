@@ -8,12 +8,38 @@
 import SwiftUI
 
 struct ContentView: View {
+    let images = ["1", "2", "3", "4"]
+    @State private var currentIndex = 0
+    
     var body: some View {
         VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+            Image(images[currentIndex])
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .frame(width: 300, height: 300)
+            
+            HStack {
+                Button("Previous") {
+                    currentIndex -= 1
+                }
+                .buttonStyle(.bordered)
+                .disabled(currentIndex == 0)
+                
+                Button("Next") {
+                    currentIndex += 1
+                }
+                .buttonStyle(.bordered)
+                .disabled(currentIndex == images.count - 1)
+            }
+            
+            Button("Predict") {
+                
+            }
+            .buttonStyle(.borderedProminent)
+            
+            List(1...10, id: \.self) { index in
+                Text("Prediction \(index)")
+            }
         }
         .padding()
     }
