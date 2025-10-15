@@ -8,11 +8,32 @@
 import SwiftUI
 import CoreML
 
+struct ProbabilityListView: View {
+    let probs: [Dictionary<String, Double>.Element]
+    
+    var body: some View {
+        List(probs, id: \.key) { (key, value) in
+            HStack {
+                Text(key)
+                Spacer()
+                Text(NSNumber(value: value), formatter: NumberFormatter.percentage)
+            }
+        }
+    }
+}
+
 struct ContentView: View {
     let images = ["1", "2", "3", "4"]
     @State private var currentIndex = 0
-    
+    @State private var probs: [String: Double] = [:]
     let model = try! MobileNetV2(configuration: MLModelConfiguration())
+    
+    private var sortedProbs: [Dictionary<String, Double>.Element] {
+        let probsArray = Array(probs)
+        return probsArray.sorted { lhs, rhs in
+            lhs.value > rhs.value
+        }
+    }
     
     var body: some View {
         VStack {
@@ -44,6 +65,7 @@ struct ContentView: View {
                 
                 do {
                     let prediction = try model.prediction(image: buffer)
+                    probs = prediction.classLabelProbs
                     print(prediction.classLabel)
                 } catch {
                     print(error.localizedDescription)
@@ -51,9 +73,7 @@ struct ContentView: View {
             }
             .buttonStyle(.borderedProminent)
             
-            List(1...10, id: \.self) { index in
-                Text("Prediction \(index)")
-            }
+            ProbabilityListView(probs: sortedProbs)
         }
         .padding()
     }
