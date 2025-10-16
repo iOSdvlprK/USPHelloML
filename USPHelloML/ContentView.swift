@@ -23,10 +23,10 @@ struct ProbabilityListView: View {
 }
 
 struct ContentView: View {
-    let images = ["1", "2", "3", "4"]
+    let images = ["cat_113", "cat_114", "cat_116", "dog_123", "dog_124", "dog_130"]
     @State private var currentIndex = 0
     @State private var probs: [String: Double] = [:]
-    let model = try! MobileNetV2(configuration: MLModelConfiguration())
+    let model = try! CatsVsDogsImageClassifier(configuration: MLModelConfiguration())
     
     private var sortedProbs: [Dictionary<String, Double>.Element] {
         let probsArray = Array(probs)
@@ -60,13 +60,13 @@ struct ContentView: View {
                 guard let uiImage = UIImage(named: images[currentIndex]) else { return }
                 
                 // resize the image
-                let resizedImage = uiImage.resize(to: CGSize(width: 224, height: 224))
+                let resizedImage = uiImage.resize(to: CGSize(width: 299, height: 299))
                 guard let buffer = resizedImage.toCVPixelBuffer() else { return }
                 
                 do {
                     let prediction = try model.prediction(image: buffer)
-                    probs = prediction.classLabelProbs
-                    print(prediction.classLabel)
+                    probs = prediction.targetProbability
+                    print(prediction.target)
                 } catch {
                     print(error.localizedDescription)
                 }
