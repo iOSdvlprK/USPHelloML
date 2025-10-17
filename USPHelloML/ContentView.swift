@@ -7,6 +7,7 @@
 
 import SwiftUI
 import CoreML
+import PhotosUI
 
 struct ProbabilityListView: View {
     let probs: [Dictionary<String, Double>.Element]
@@ -23,10 +24,10 @@ struct ProbabilityListView: View {
 }
 
 struct ContentView: View {
-    let images = ["cat_113", "cat_114", "cat_116", "dog_123", "dog_124", "dog_130"]
-    @State private var currentIndex = 0
-    @State private var probs: [String: Double] = [:]
     let model = try! CatsVsDogsImageClassifier(configuration: MLModelConfiguration())
+    @State private var probs: [String: Double] = [:]
+    @State private var selectedPhotoItem: PhotosPickerItem? = nil
+    @State private var uiImage: UIImage = UIImage(named: "cat_113")!
     
     private var sortedProbs: [Dictionary<String, Double>.Element] {
         let probsArray = Array(probs)
@@ -37,29 +38,22 @@ struct ContentView: View {
     
     var body: some View {
         VStack {
-            Image(images[currentIndex])
+            Image(uiImage: uiImage)
                 .resizable()
                 .aspectRatio(contentMode: .fit)
                 .frame(width: 300, height: 300)
             
             HStack {
-                Button("Previous") {
-                    currentIndex -= 1
+                PhotosPicker(selection: $selectedPhotoItem, matching: .images) {
+                    Text("Select a Photo")
                 }
-                .buttonStyle(.bordered)
-                .disabled(currentIndex == 0)
                 
-                Button("Next") {
-                    currentIndex += 1
+                Button("Camera") {
                 }
                 .buttonStyle(.bordered)
-                .disabled(currentIndex == images.count - 1)
             }
             
             Button("Predict") {
-                guard let uiImage = UIImage(named: images[currentIndex]) else { return }
-                
-                // resize the image
                 let resizedImage = uiImage.resize(to: CGSize(width: 299, height: 299))
                 guard let buffer = resizedImage.toCVPixelBuffer() else { return }
                 
@@ -74,6 +68,19 @@ struct ContentView: View {
             .buttonStyle(.borderedProminent)
             
             ProbabilityListView(probs: sortedProbs)
+        }
+        .onChange(of: selectedPhotoItem) { _, selectedPhotoItem in
+            selectedPhotoItem?.loadTransferable(type: Data.self, completionHandler: { result in
+                switch result {
+                case .success(let data):
+                    if let data {
+                        guard let img = UIImage(data: data) else { return }
+                        uiImage = img
+                    }
+                case .failure(let error):
+                    print(error.localizedDescription)
+                }
+            })
         }
         .padding()
     }
