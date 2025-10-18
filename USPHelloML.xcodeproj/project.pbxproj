@@ -10,9 +10,22 @@
 		D80DB2652E9D3CF8002E91D1 /* USPHelloML.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = USPHelloML.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		D8EA7F5D2EA3E386003CB444 /* Exceptions for "USPHelloML" folder in "USPHelloML" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = D80DB2642E9D3CF8002E91D1 /* USPHelloML */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		D80DB2672E9D3CF8002E91D1 /* USPHelloML */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				D8EA7F5D2EA3E386003CB444 /* Exceptions for "USPHelloML" folder in "USPHelloML" target */,
+			);
 			path = USPHelloML;
 			sourceTree = "<group>";
 		};
@@ -251,6 +264,7 @@
 				DEVELOPMENT_TEAM = 6767JQ5J7N;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = USPHelloML/Info.plist;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -289,6 +303,7 @@
 				DEVELOPMENT_TEAM = 6767JQ5J7N;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = USPHelloML/Info.plist;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;

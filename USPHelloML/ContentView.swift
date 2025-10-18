@@ -27,7 +27,8 @@ struct ContentView: View {
     let model = try! CatsVsDogsImageClassifier(configuration: MLModelConfiguration())
     @State private var probs: [String: Double] = [:]
     @State private var selectedPhotoItem: PhotosPickerItem? = nil
-    @State private var uiImage: UIImage = UIImage(named: "cat_113")!
+    @State private var uiImage: UIImage? = UIImage(named: "cat_113")
+    @State private var isCameraSelected: Bool = false
     
     private var sortedProbs: [Dictionary<String, Double>.Element] {
         let probsArray = Array(probs)
@@ -38,10 +39,12 @@ struct ContentView: View {
     
     var body: some View {
         VStack {
-            Image(uiImage: uiImage)
-                .resizable()
-                .aspectRatio(contentMode: .fit)
-                .frame(width: 300, height: 300)
+            if let uiImage {
+                Image(uiImage: uiImage)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 300, height: 300)
+            }
             
             HStack {
                 PhotosPicker(selection: $selectedPhotoItem, matching: .images) {
@@ -49,12 +52,13 @@ struct ContentView: View {
                 }
                 
                 Button("Camera") {
+                    isCameraSelected = true
                 }
                 .buttonStyle(.bordered)
             }
             
             Button("Predict") {
-                let resizedImage = uiImage.resize(to: CGSize(width: 299, height: 299))
+                guard let resizedImage = uiImage?.resize(to: CGSize(width: 299, height: 299)) else { return }
                 guard let buffer = resizedImage.toCVPixelBuffer() else { return }
                 
                 do {
@@ -82,6 +86,9 @@ struct ContentView: View {
                 }
             })
         }
+        .sheet(isPresented: $isCameraSelected, content: {
+            ImagePicker(image: $uiImage, sourceType: .camera)
+        })
         .padding()
     }
 }
